@@ -61,8 +61,7 @@ data class TreeNode(
 
 // Recursive
 private fun solve(root: TreeNode?, k: Int): Int {
-    val counter = intArrayOf(k)
-    return findKth(root, counter) ?: -1
+    return findKth(root, intArrayOf(k)) ?: -1
 }
 
 private fun findKth(node: TreeNode?, counter: IntArray): Int? {
