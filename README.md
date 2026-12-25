@@ -11,7 +11,7 @@ Start with the [how-to-use guide](.github/how-to-use.md) for environment setup, 
 With a JDK and `kotlinc` available, run an exercise from the repository root:
 
 ```sh
-kotlinc practice/nov2026/NextGreaterElement.kt -include-runtime -d current_internal.jar && java -jar current_internal.jar
+kotlinc practice/2026/nov2026/NextGreaterElement.kt -include-runtime -d current_internal.jar && java -jar current_internal.jar
 ```
 
 Replace the file path with your chosen exercise. Compile one exercise at a time: files often reuse names such as `solve`, `main`, and `Node`. All runs share the ignored root-level `current_internal.jar`, so run them sequentially.
@@ -20,7 +20,7 @@ Replace the file path with your chosen exercise. Compile one exercise at a time:
 
 | Location | Contents |
 | --- | --- |
-| [practice/](practice/) | Exercises grouped by practice month and year |
+| [practice/](practice/) | Exercises grouped by year, then practice month |
 | [bst/](bst/) | Binary search tree exercises |
 | [tree/](tree/) | Binary tree exercises |
 | [heap/](heap/) | Heap exercises and operations |

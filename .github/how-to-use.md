@@ -7,7 +7,7 @@ This is a personal data structures and algorithms practice repository written in
 The repository has two main ways to browse problems:
 
 - Topic folders: `bst/`, `tree/`, `heap/`, `linkedlist/`, and `prefixSum/`.
-- Dated practice folders: `practice/<month><year>/`, such as `practice/nov2026/`.
+- Dated practice folders: `practice/<year>/<month-folder>/`. For example, `practice/2026/nov2026/` contains earlier practice, while `practice/2027/Jan/` and `practice/2027/Feb/` use the newer month naming.
 
 Root-level Kotlin files are older standalone exercises. A problem may appear in more than one folder because it has been revisited.
 
@@ -31,7 +31,7 @@ For the recommended VS Code settings and Code Runner configuration, see [VS Code
 From the repository root, compile the exercise you want to run, then execute its test harness:
 
 ```sh
-kotlinc practice/nov2026/NextGreaterElement.kt -include-runtime -d current_internal.jar && java -jar current_internal.jar
+kotlinc practice/2026/nov2026/NextGreaterElement.kt -include-runtime -d current_internal.jar && java -jar current_internal.jar
 ```
 
 Replace the Kotlin file path with your chosen exercise. The command runs Java only if compilation succeeds.

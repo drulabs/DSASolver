@@ -47,7 +47,7 @@ Run one exercise at a time because all runs share this output file. Compile only
 For the same workflow from a terminal at the repository root:
 
 ```sh
-kotlinc practice/nov2026/NextGreaterElement.kt -include-runtime -d current_internal.jar && java -jar current_internal.jar
+kotlinc practice/2026/nov2026/NextGreaterElement.kt -include-runtime -d current_internal.jar && java -jar current_internal.jar
 ```
 
 ## Daily workflow

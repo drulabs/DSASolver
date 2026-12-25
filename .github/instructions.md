@@ -15,7 +15,7 @@ This is a personal data structures and algorithms practice repository written in
 ## Repository conventions
 
 - Use standalone `.kt` files with a problem statement, a solution signature, and a runnable `main()` test harness. Match nearby files rather than introducing a framework or build system.
-- Put dated practice in `practice/<month><year>/` (for example, `practice/nov2026/`). Use the requested date or current practice period; do not infer it from the latest existing folder.
+- Put dated practice in `practice/<year>/<month-folder>/`. Existing 2026 folders retain names such as `practice/2026/nov2026/`; 2027 uses month names such as `practice/2027/Jan/` and `practice/2027/Feb/`. Follow the month-folder naming used within the target year. Use the requested date or current practice period; do not infer it from the latest existing folder.
 - Topic folders include `bst/`, `heap/`, `linkedlist/`, `prefixSum/`, and `tree/`. Root-level files are older standalone exercises. Avoid reorganizing existing work.
 - Use descriptive Kotlin filenames and preserve existing function names and signatures when adding tests.
 - Include the problem title, source identifier when known, clear input/output behavior, examples, constraints, and mutation requirements. Do not invent missing constraints or add algorithm hints.
@@ -59,7 +59,7 @@ Files commonly reuse top-level names such as `solve`, `main`, `Node`, and `TreeN
 With `kotlinc` and Java available, an example is:
 
 ```sh
-kotlinc practice/nov2026/NextGreaterElement.kt -include-runtime -d current_internal.jar && java -jar current_internal.jar
+kotlinc practice/2026/nov2026/NextGreaterElement.kt -include-runtime -d current_internal.jar && java -jar current_internal.jar
 ```
 
 Reuse the single root-level `current_internal.jar` for every exercise; do not create per-exercise JAR files. Run one exercise at a time because the output is shared. Keep compiled artifacts out of version control. The existing `.gitignore` excludes `out/`, `*.jar`, `current_internal.jar`, `.idea/`, and `.DS_Store`.
