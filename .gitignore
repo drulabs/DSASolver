@@ -2,3 +2,4 @@ out/
 *.jar
 .idea/
 .DS_Store
+current_internal.jar
