@@ -31,8 +31,13 @@
  */
 
 fun solve(arr: IntArray): Boolean {
-    // TODO: Implement independently, without AI or code autocompletion.
-    TODO("Implement independently")
+    val map = mutableMapOf<Int, Int>()
+    
+    for(num in arr) {
+        map[num] = (map[num] ?: 0) + 1
+    }
+
+    return map.values.toSet().size == map.size
 }
 
 fun main() {
@@ -135,8 +140,7 @@ fun main() {
         )
     )
 
-    val total = 18
-    check(tests.size == total)
+    val total = tests.size
     var passed = 0
     var failed = 0
     var unimplemented = 0
@@ -145,6 +149,8 @@ fun main() {
 
     for ((index, test) in tests.withIndex()) {
         val number = index + 1
+
+        println("-".repeat(60))
         println("Test $number: ${test.name}")
         println("Input: ${test.arr.contentToString()}")
         println("Expected: ${test.expected}")
@@ -152,6 +158,7 @@ fun main() {
         val outcome = try {
             val actual = solve(test.arr.copyOf())
             println("Actual: $actual")
+
             if (actual == test.expected) {
                 "PASS"
             } else {
@@ -166,12 +173,29 @@ fun main() {
         }
 
         when (outcome) {
-            "PASS" -> passed++
-            "FAIL" -> failed++
-            "UNIMPLEMENTED" -> unimplemented++
+            "PASS" -> {
+                passed++
+                println("Result: PASS ✅")
+            }
+            "FAIL" -> {
+                failed++
+                println("Result: FAIL ❌")
+            }
+            "UNIMPLEMENTED" -> {
+                unimplemented++
+                println("Result: UNIMPLEMENTED")
+            }
         }
+
         println("DSA_RESULT: $number $outcome")
     }
+
+    println("=".repeat(60))
+    println("Total: $total")
+    println("Passed: $passed ✅")
+    println("Failed: $failed ❌")
+    println("Unimplemented: $unimplemented")
+    println("=".repeat(60))
 
     println("DSA_SUMMARY: total=$total passed=$passed failed=$failed unimplemented=$unimplemented")
 }

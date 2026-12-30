@@ -40,8 +40,26 @@
  */
 
 fun solve(nums: IntArray): Int {
-    // TODO: Implement independently, without AI or code autocompletion.
-    TODO("Implement independently")
+    if (nums.isEmpty()) return 0
+
+    val numSet = nums.toHashSet()
+    var longest = 1
+
+    for (num in numSet) {
+        if (!numSet.contains(num - 1)) {
+            var currentNum = num+1
+            var streak = 1
+
+            while (numSet.contains(currentNum)) {
+                currentNum++
+                streak++
+            }
+
+            longest = maxOf(longest, streak)
+        }
+    }
+
+    return longest
 }
 
 fun main() {
@@ -144,8 +162,7 @@ fun main() {
         )
     )
 
-    val total = 18
-    check(tests.size == total)
+    val total = tests.size
     var passed = 0
     var failed = 0
     var unimplemented = 0
@@ -154,6 +171,8 @@ fun main() {
 
     for ((index, test) in tests.withIndex()) {
         val number = index + 1
+
+        println("-".repeat(60))
         println("Test $number: ${test.name}")
         println("Input: ${test.nums.contentToString()}")
         println("Expected: ${test.expected}")
@@ -161,6 +180,7 @@ fun main() {
         val outcome = try {
             val actual = solve(test.nums.copyOf())
             println("Actual: $actual")
+
             if (actual == test.expected) {
                 "PASS"
             } else {
@@ -175,12 +195,29 @@ fun main() {
         }
 
         when (outcome) {
-            "PASS" -> passed++
-            "FAIL" -> failed++
-            "UNIMPLEMENTED" -> unimplemented++
+            "PASS" -> {
+                passed++
+                println("Result: PASS ✅")
+            }
+            "FAIL" -> {
+                failed++
+                println("Result: FAIL ❌")
+            }
+            "UNIMPLEMENTED" -> {
+                unimplemented++
+                println("Result: UNIMPLEMENTED")
+            }
         }
+
         println("DSA_RESULT: $number $outcome")
     }
+
+    println("=".repeat(60))
+    println("Total: $total")
+    println("Passed: $passed ✅")
+    println("Failed: $failed ❌")
+    println("Unimplemented: $unimplemented")
+    println("=".repeat(60))
 
     println("DSA_SUMMARY: total=$total passed=$passed failed=$failed unimplemented=$unimplemented")
 }

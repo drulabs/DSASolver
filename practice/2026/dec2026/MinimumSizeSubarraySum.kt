@@ -41,8 +41,20 @@
  */
 
 fun solve(target: Int, nums: IntArray): Int {
-    // TODO: Implement independently, without AI or code autocompletion.
-    TODO("Implement independently")
+    var sum = 0
+    var left = 0
+    var result = Int.MAX_VALUE
+
+    for (right in nums.indices) {
+        sum += nums[right]
+
+        while(sum >= target) {
+            result = minOf(result, right - left + 1)
+            sum -= nums[left++]
+        }
+    }
+
+    return if (result == Int.MAX_VALUE) 0 else result
 }
 
 fun main() {
@@ -152,41 +164,63 @@ fun main() {
         )
     )
 
+    val total = tests.size
     var passed = 0
     var failed = 0
     var unimplemented = 0
 
-    println("DSA_TOTAL: 16")
+    println("DSA_TOTAL: $total")
 
     tests.forEachIndexed { index, test ->
         val number = index + 1
+
+        println("-".repeat(60))
         println("Test $number: ${test.name}")
         println("Input: target=${test.target}, nums=${test.nums.contentToString()}")
         println("Expected: ${test.expected}")
 
-        val result = try {
+        val outcome = try {
             val actual = solve(test.target, test.nums.copyOf())
             println("Actual: $actual")
 
             if (actual == test.expected) {
-                passed++
                 "PASS"
             } else {
-                failed++
                 "FAIL"
             }
         } catch (_: NotImplementedError) {
             println("Actual: not implemented")
-            unimplemented++
             "UNIMPLEMENTED"
         } catch (e: Exception) {
             println("Actual: ${e.javaClass.simpleName}: ${e.message}")
-            failed++
             "FAIL"
         }
 
-        println("DSA_RESULT: $number $result")
+        when (outcome) {
+            "PASS" -> {
+                passed++
+                println("Result: PASS ✅")
+            }
+            "FAIL" -> {
+                failed++
+                println("Result: FAIL ❌")
+            }
+            "UNIMPLEMENTED" -> {
+                unimplemented++
+                println("Result: UNIMPLEMENTED")
+            }
+        }
+
+        println("DSA_RESULT: $number $outcome")
     }
 
-    println("DSA_SUMMARY: total=${tests.size} passed=$passed failed=$failed unimplemented=$unimplemented")
+    println("=".repeat(60))
+    println("Total: $total")
+    println("Passed: $passed ✅")
+    println("Failed: $failed ❌")
+    println("Unimplemented: $unimplemented")
+    println("=".repeat(60))
+
+    println("DSA_SUMMARY: total=$total passed=$passed failed=$failed unimplemented=$unimplemented")
+
 }

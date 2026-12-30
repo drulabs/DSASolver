@@ -37,10 +37,21 @@
  * - Input preservation is not required.
  * - Test fixtures below contain at most 20 elements each.
  */
+import java.util.PriorityQueue
 
 fun solve(words: Array<String>, k: Int): List<String> {
-    // TODO: Implement independently, without AI or code autocompletion.
-    TODO("Implement independently")
+    
+    val frequencyMap = words.groupingBy { it }.eachCount()
+    val pq = PriorityQueue(compareBy<Pair<String, Int>> { it.second }.thenByDescending { it.first })
+    
+    for ((word, freq) in frequencyMap) {
+        pq.offer(word to freq)
+        if (pq.size > k) {
+            pq.poll()
+        }
+    }
+
+    return List(k) { pq.poll().first }.reversed()
 }
 
 fun main() {
@@ -165,8 +176,7 @@ fun main() {
         )
     )
 
-    val total = 18
-    check(tests.size == total)
+    val total = tests.size
     var passed = 0
     var failed = 0
     var unimplemented = 0
@@ -175,14 +185,21 @@ fun main() {
 
     for ((index, test) in tests.withIndex()) {
         val number = index + 1
+
+        println("-".repeat(60))
         println("Test $number: ${test.name}")
         println("Input: words = ${test.words.contentToString()}, k = ${test.k}")
         println("Expected: ${test.expected}")
 
         val outcome = try {
             val actual = solve(test.words.copyOf(), test.k)
-            val displayed = actual.joinToString(prefix = "[", postfix = "]", limit = 20)
+            val displayed = actual.joinToString(
+                prefix = "[",
+                postfix = "]",
+                limit = 20
+            )
             println("Actual: $displayed")
+
             if (actual == test.expected) {
                 "PASS"
             } else {
@@ -197,12 +214,29 @@ fun main() {
         }
 
         when (outcome) {
-            "PASS" -> passed++
-            "FAIL" -> failed++
-            "UNIMPLEMENTED" -> unimplemented++
+            "PASS" -> {
+                passed++
+                println("Result: PASS ✅")
+            }
+            "FAIL" -> {
+                failed++
+                println("Result: FAIL ❌")
+            }
+            "UNIMPLEMENTED" -> {
+                unimplemented++
+                println("Result: UNIMPLEMENTED")
+            }
         }
+
         println("DSA_RESULT: $number $outcome")
     }
+
+    println("=".repeat(60))
+    println("Total: $total")
+    println("Passed: $passed ✅")
+    println("Failed: $failed ❌")
+    println("Unimplemented: $unimplemented")
+    println("=".repeat(60))
 
     println("DSA_SUMMARY: total=$total passed=$passed failed=$failed unimplemented=$unimplemented")
 }
