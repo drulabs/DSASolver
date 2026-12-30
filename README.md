@@ -34,6 +34,8 @@ Most exercises include a problem statement, a solution function or class, and a 
 
 Read the problem, implement it independently, run the tests, and investigate failures yourself. Preserve earlier attempts when revisiting a problem. The [practice workflow](.github/practice-workflow.md) describes the full process, from preparing an exercise to checking correctness and complexity.
 
+The [interview prep recalls](.github/recalls.md) list records problems I found tricky or difficult and must revisit before interviews.
+
 ## AI assistance policy
 
 AI is used only for exercise scaffolding and reliable tests. Solutions are written independently, with AI assistance and code autocompletion disabled. AI must preserve existing attempts and must not provide solution implementations, debugging, algorithms, pseudocode, or hints.

@@ -21,6 +21,10 @@ This is a personal data structures and algorithms practice repository written in
 - Include the problem title, source identifier when known, clear input/output behavior, examples, constraints, and mutation requirements. Do not invent missing constraints or add algorithm hints.
 - Add only neutral data models and construction/printing helpers needed for inputs such as trees and linked lists. Any behavior that is itself the exercise remains a TODO.
 
+## Interview prep recalls
+
+[recalls.md](recalls.md) is the learner-maintained list of tricky or difficult problems that must be revisited for interview preparation. Preserve its entries and update it when requested. Each row records a serial number, title, location relative to the repository root (`NA` when unavailable), and an optional LeetCode link or problem number.
+
 ## New exercise shape
 
 ```kotlin
