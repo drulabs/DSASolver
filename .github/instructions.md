@@ -56,6 +56,83 @@ Adapt parameter and return types to the exercise. `main()` runs tests; the TODO 
 - Show test name or number, input, expected result or properties, actual result, and PASS/FAIL. Handle `NotImplementedError` as an explicit unimplemented result so remaining cases can run.
 - Distinguish an unimplemented exercise from a completed solution that passed tests. Never claim an exercise is solved because its scaffold compiles.
 
+## Test Harness and Output Contract
+
+This contract is mandatory for every generated Kotlin exercise. Choose the number of tests from meaningful coverage, the problem's constraints and relevant edge cases; do not target an arbitrary fixed number.
+
+- Derive the total with `val total = tests.size`. Never hardcode a test total, including in printed output.
+- Print `println("-".repeat(60))` before every test, followed by its number, descriptive name, input, expected value and actual value.
+- Print `Result: PASS ✅` for a successful test, `Result: FAIL ❌` for a failed test or unexpected exception, and `Result: UNIMPLEMENTED` for `NotImplementedError`.
+- Keep internal outcomes strictly `PASS`, `FAIL` or `UNIMPLEMENTED`, without emojis or decoration. Increment counters only in the centralized `when (outcome)` block.
+- Ensure `passed + failed + unimplemented == total`. Print the human-readable summary shown below, with counts matching the machine-readable summary.
+- Adapt value formatting and structural equality to the return type: use `contentEquals` for primitive arrays, structural comparisons for collections and other result types, and property validators where several answers are valid.
+- Display at most 20 elements per array or collection, including returned values and diagnostic output. Truncate longer values rather than printing them in full.
+- Preserve the exact `DSA_TOTAL`, `DSA_RESULT` and `DSA_SUMMARY` protocol shown below. Never append emojis or decorative characters to these machine-readable markers.
+- Catch `NotImplementedError` separately, report it as unimplemented and continue with the remaining tests. Report other exceptions as failures without crashing the runner.
+
+Use this canonical harness, adapting only the test inputs, solution invocation, value formatting and equality comparison to the problem. It uses an integer return value; arrays and other return types require appropriate formatting and comparisons. The `tests` collection contains independently checked fixtures, not a reference solution.
+
+```kotlin
+val total = tests.size
+var passed = 0
+var failed = 0
+var unimplemented = 0
+
+println("DSA_TOTAL: $total")
+
+for ((index, test) in tests.withIndex()) {
+    val number = index + 1
+
+    println("-".repeat(60))
+    println("Test $number: ${test.name}")
+    println("Input: ${test.nums.contentToString()}")
+    println("Expected: ${test.expected}")
+
+    val outcome = try {
+        val actual = solve(test.nums.copyOf())
+        println("Actual: $actual")
+
+        if (actual == test.expected) {
+            "PASS"
+        } else {
+            "FAIL"
+        }
+    } catch (error: NotImplementedError) {
+        println("Actual: not implemented")
+        "UNIMPLEMENTED"
+    } catch (error: Exception) {
+        println("Actual: ${error.javaClass.simpleName}")
+        "FAIL"
+    }
+
+    when (outcome) {
+        "PASS" -> {
+            passed++
+            println("Result: PASS ✅")
+        }
+        "FAIL" -> {
+            failed++
+            println("Result: FAIL ❌")
+        }
+        "UNIMPLEMENTED" -> {
+            unimplemented++
+            println("Result: UNIMPLEMENTED")
+        }
+    }
+
+    println("DSA_RESULT: $number $outcome")
+}
+
+println("=".repeat(60))
+println("Total: $total")
+println("Passed: $passed ✅")
+println("Failed: $failed ❌")
+println("Unimplemented: $unimplemented")
+println("=".repeat(60))
+
+println("DSA_SUMMARY: total=$total passed=$passed failed=$failed unimplemented=$unimplemented")
+```
+
 ## Running exercises
 
 Files commonly reuse top-level names such as `solve`, `main`, `Node`, and `TreeNode`. Compile one exercise at a time, with any dependencies it actually needs. Do not compile the entire repository as one Kotlin module.
